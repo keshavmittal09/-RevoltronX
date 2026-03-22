@@ -1,0 +1,121 @@
+id,predicted_state,predicted_intensity,confidence,uncertain_flag,what_to_do,when_to_do,supportive_message
+10001,focused,1,0.7069,0,deep_work,tomorrow_morning,You're sharp and ready. Go straight into deep work — this kind of clarity doesn't always stick around.
+10002,restless,5,0.3845,1,rest,later_today,"You seem to be in a restless state (intensity 5/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10003,focused,4,0.2643,1,rest,tonight,"You seem to be in a focused state (intensity 4/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10004,focused,2,0.591,0,rest,later_today,You seem to be in a focused state (intensity 2/5). We suggest rest — later today would be a good time.
+10005,calm,5,0.2333,1,rest,later_today,"You seem to be in a calm state (intensity 5/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10006,mixed,4,0.3373,1,grounding,within_15_min,"You're between states. Ground yourself first before trying to redirect your energy. That said, we're not fully certain about this read — trust your own sense too."
+10007,restless,4,0.3181,1,rest,tonight,"You seem to be in a restless state (intensity 4/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10008,overwhelmed,3,0.479,0,rest,later_today,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10009,restless,5,0.7601,0,box_breathing,now,"You're quite activated right now. Box breathing (4 counts in, hold, out, hold) can bring that buzz back to a workable level."
+10010,overwhelmed,5,0.3278,1,rest,within_15_min,"Your system is overloaded. The most productive thing you can do right now is actually rest — not push through. That said, we're not fully certain about this read — trust your own sense too."
+10011,overwhelmed,4,0.505,0,rest,later_today,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10012,calm,4,0.1596,1,rest,later_today,"You seem to be in a calm state (intensity 4/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10013,restless,1,0.1601,1,movement,within_15_min,"That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down. That said, we're not fully certain about this read — trust your own sense too."
+10014,focused,3,0.6835,0,rest,later_today,You seem to be in a focused state (intensity 3/5). We suggest rest — later today would be a good time.
+10015,calm,4,0.4372,1,light_planning,within_15_min,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10016,neutral,4,0.4816,0,light_planning,now,A good moment for light planning — you have enough mental space without too much noise.
+10017,mixed,4,0.8646,0,rest,later_today,You seem to be in a mixed state (intensity 4/5). We suggest rest — later today would be a good time.
+10018,mixed,3,0.6991,0,box_breathing,within_15_min,"Mixed signals internally. Before deciding what to do, a short breathing reset will help you hear your own clarity."
+10019,focused,2,0.1831,1,light_planning,within_15_min,"You seem to be in a focused state (intensity 2/5). We suggest light planning — within 15 min would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10020,calm,4,0.2966,1,rest,tonight,"You seem to be in a calm state (intensity 4/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10021,overwhelmed,1,0.5356,0,rest,tonight,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10022,calm,2,0.7524,0,light_planning,within_15_min,You feel grounded and present. A short planning session will help you channel that calm into a focused direction.
+10023,neutral,1,0.6261,0,rest,tonight,You seem to be in a neutral state (intensity 1/5). We suggest rest — tonight would be a good time.
+10024,neutral,4,0.5085,0,rest,tonight,You seem to be in a neutral state (intensity 4/5). We suggest rest — tonight would be a good time.
+10025,calm,4,0.2025,1,rest,later_today,"You seem to be in a calm state (intensity 4/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10026,overwhelmed,1,0.6866,0,box_breathing,now,There's a lot happening for you right now. Start with breathing before anything else — it'll make every next step easier.
+10027,mixed,5,0.6529,0,rest,tonight,You seem to be in a mixed state (intensity 5/5). We suggest rest — tonight would be a good time.
+10028,mixed,5,0.5775,0,rest,later_today,You seem to be in a mixed state (intensity 5/5). We suggest rest — later today would be a good time.
+10029,overwhelmed,1,0.7268,0,box_breathing,now,There's a lot happening for you right now. Start with breathing before anything else — it'll make every next step easier.
+10030,calm,1,0.4023,1,rest,tonight,"You seem to be in a calm state (intensity 1/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10031,focused,4,0.6283,0,rest,later_today,You seem to be in a focused state (intensity 4/5). We suggest rest — later today would be a good time.
+10032,calm,2,0.1352,1,light_planning,within_15_min,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10033,overwhelmed,1,0.7455,0,rest,later_today,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10034,neutral,4,0.5661,0,rest,tonight,You seem to be in a neutral state (intensity 4/5). We suggest rest — tonight would be a good time.
+10035,focused,4,0.3204,1,light_planning,within_15_min,"You seem to be in a focused state (intensity 4/5). We suggest light planning — within 15 min would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10036,restless,5,0.3665,1,box_breathing,within_15_min,"You're quite activated right now. Box breathing (4 counts in, hold, out, hold) can bring that buzz back to a workable level. That said, we're not fully certain about this read — trust your own sense too."
+10037,calm,2,0.18,1,light_planning,within_15_min,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10038,focused,1,0.1846,1,light_planning,tomorrow_morning,"You seem to be in a focused state (intensity 1/5). We suggest light planning — tomorrow morning would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10039,mixed,1,0.8004,0,rest,tonight,You seem to be in a mixed state (intensity 1/5). We suggest rest — tonight would be a good time.
+10040,mixed,3,0.4819,0,rest,tonight,You seem to be in a mixed state (intensity 3/5). We suggest rest — tonight would be a good time.
+10041,overwhelmed,4,0.6895,0,rest,now,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10042,calm,2,0.2596,1,rest,later_today,"You seem to be in a calm state (intensity 2/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10043,restless,1,0.3378,1,movement,tomorrow_morning,"That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down. That said, we're not fully certain about this read — trust your own sense too."
+10044,calm,1,0.257,1,light_planning,within_15_min,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10045,restless,4,0.6163,0,rest,later_today,You seem to be in a restless state (intensity 4/5). We suggest rest — later today would be a good time.
+10046,focused,5,0.7436,0,deep_work,tomorrow_morning,You're sharp and ready. Go straight into deep work — this kind of clarity doesn't always stick around.
+10047,focused,4,0.7138,0,deep_work,now,You're sharp and ready. Go straight into deep work — this kind of clarity doesn't always stick around.
+10048,calm,4,0.419,1,light_planning,within_15_min,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10049,restless,3,0.6146,0,movement,tomorrow_morning,That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down.
+10050,restless,4,0.5979,0,box_breathing,now,"You're quite activated right now. Box breathing (4 counts in, hold, out, hold) can bring that buzz back to a workable level."
+10051,calm,3,0.5074,0,deep_work,now,"You're in a clear, settled state right now. This is a good window to work on something that needs your full attention."
+10052,restless,3,0.3556,1,movement,within_15_min,"That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down. That said, we're not fully certain about this read — trust your own sense too."
+10053,calm,5,0.7028,0,rest,later_today,You seem to be in a calm state (intensity 5/5). We suggest rest — later today would be a good time.
+10054,overwhelmed,5,0.6998,0,rest,now,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10055,mixed,4,0.8261,0,grounding,now,You're between states. Ground yourself first before trying to redirect your energy.
+10056,focused,4,0.7151,0,deep_work,tomorrow_morning,You're sharp and ready. Go straight into deep work — this kind of clarity doesn't always stick around.
+10057,overwhelmed,5,0.6104,0,rest,later_today,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10058,overwhelmed,3,0.5603,0,grounding,now,"You're carrying a lot. A grounding practice (5 things you can see, 4 you can touch...) can pull you back to the present moment."
+10059,mixed,3,0.3121,1,box_breathing,within_15_min,"Mixed signals internally. Before deciding what to do, a short breathing reset will help you hear your own clarity. That said, we're not fully certain about this read — trust your own sense too."
+10060,restless,1,0.1718,1,rest,tonight,"You seem to be in a restless state (intensity 1/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10061,calm,5,0.4533,0,deep_work,tomorrow_morning,"You're in a clear, settled state right now. This is a good window to work on something that needs your full attention."
+10062,calm,2,0.4642,0,light_planning,tomorrow_morning,You feel grounded and present. A short planning session will help you channel that calm into a focused direction.
+10063,restless,3,0.1762,1,rest,later_today,"You seem to be in a restless state (intensity 3/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10064,neutral,4,0.6941,0,rest,later_today,You seem to be in a neutral state (intensity 4/5). We suggest rest — later today would be a good time.
+10065,neutral,5,0.7633,0,light_planning,now,A good moment for light planning — you have enough mental space without too much noise.
+10066,restless,1,0.6615,0,rest,tonight,You seem to be in a restless state (intensity 1/5). We suggest rest — tonight would be a good time.
+10067,restless,5,0.6525,0,rest,tonight,You seem to be in a restless state (intensity 5/5). We suggest rest — tonight would be a good time.
+10068,overwhelmed,3,0.6738,0,grounding,now,"You're carrying a lot. A grounding practice (5 things you can see, 4 you can touch...) can pull you back to the present moment."
+10069,neutral,3,0.7236,0,light_planning,now,A good moment for light planning — you have enough mental space without too much noise.
+10070,restless,1,0.3196,1,movement,later_today,"That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down. That said, we're not fully certain about this read — trust your own sense too."
+10071,mixed,3,0.4257,1,rest,later_today,"You seem to be in a mixed state (intensity 3/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10072,neutral,1,0.4418,1,journaling,within_15_min,"You're in a flat but stable state. Writing a few lines about what's on your mind can help surface what actually needs your attention. That said, we're not fully certain about this read — trust your own sense too."
+10073,focused,2,0.6143,0,rest,tonight,You seem to be in a focused state (intensity 2/5). We suggest rest — tonight would be a good time.
+10074,mixed,3,0.7909,0,box_breathing,within_15_min,"Mixed signals internally. Before deciding what to do, a short breathing reset will help you hear your own clarity."
+10075,restless,2,0.4576,0,movement,now,That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down.
+10076,mixed,3,0.5759,0,rest,later_today,You seem to be in a mixed state (intensity 3/5). We suggest rest — later today would be a good time.
+10077,neutral,5,0.78,0,rest,tonight,You seem to be in a neutral state (intensity 5/5). We suggest rest — tonight would be a good time.
+10078,restless,5,0.4283,1,box_breathing,within_15_min,"You're quite activated right now. Box breathing (4 counts in, hold, out, hold) can bring that buzz back to a workable level. That said, we're not fully certain about this read — trust your own sense too."
+10079,restless,4,0.5302,0,rest,tonight,You seem to be in a restless state (intensity 4/5). We suggest rest — tonight would be a good time.
+10080,calm,4,0.2375,1,light_planning,tomorrow_morning,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10081,restless,4,0.6913,0,rest,tonight,You seem to be in a restless state (intensity 4/5). We suggest rest — tonight would be a good time.
+10082,mixed,5,0.2083,1,grounding,within_15_min,"You're between states. Ground yourself first before trying to redirect your energy. That said, we're not fully certain about this read — trust your own sense too."
+10083,neutral,4,0.4339,1,light_planning,within_15_min,"A good moment for light planning — you have enough mental space without too much noise. That said, we're not fully certain about this read — trust your own sense too."
+10084,overwhelmed,3,0.6351,0,rest,later_today,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10085,calm,1,0.2039,1,rest,tonight,"You seem to be in a calm state (intensity 1/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10086,neutral,4,0.5904,0,light_planning,now,A good moment for light planning — you have enough mental space without too much noise.
+10087,mixed,3,0.706,0,box_breathing,within_15_min,"Mixed signals internally. Before deciding what to do, a short breathing reset will help you hear your own clarity."
+10088,neutral,5,0.5402,0,light_planning,now,A good moment for light planning — you have enough mental space without too much noise.
+10089,calm,3,0.4564,0,rest,tonight,You seem to be in a calm state (intensity 3/5). We suggest rest — tonight would be a good time.
+10090,mixed,5,0.7023,0,grounding,now,You're between states. Ground yourself first before trying to redirect your energy.
+10091,neutral,5,0.7637,0,light_planning,tomorrow_morning,A good moment for light planning — you have enough mental space without too much noise.
+10092,overwhelmed,4,0.5133,0,rest,now,Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.
+10093,mixed,4,0.4379,1,rest,tonight,"You seem to be in a mixed state (intensity 4/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10094,focused,4,0.3028,1,rest,later_today,"You seem to be in a focused state (intensity 4/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10095,overwhelmed,3,0.2586,1,grounding,within_15_min,"You're carrying a lot. A grounding practice (5 things you can see, 4 you can touch...) can pull you back to the present moment. That said, we're not fully certain about this read — trust your own sense too."
+10096,overwhelmed,4,0.1795,1,rest,later_today,"Your system is overloaded. The most productive thing you can do right now is actually rest — not push through. That said, we're not fully certain about this read — trust your own sense too."
+10097,mixed,3,0.6033,0,box_breathing,within_15_min,"Mixed signals internally. Before deciding what to do, a short breathing reset will help you hear your own clarity."
+10098,overwhelmed,4,0.3708,1,rest,tonight,"Your system is overloaded. The most productive thing you can do right now is actually rest — not push through. That said, we're not fully certain about this read — trust your own sense too."
+10099,mixed,3,0.4538,0,rest,later_today,You seem to be in a mixed state (intensity 3/5). We suggest rest — later today would be a good time.
+10100,mixed,4,0.5726,0,grounding,now,You're between states. Ground yourself first before trying to redirect your energy.
+10101,calm,4,0.3858,1,rest,tonight,"You seem to be in a calm state (intensity 4/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10102,overwhelmed,2,0.7295,0,box_breathing,now,There's a lot happening for you right now. Start with breathing before anything else — it'll make every next step easier.
+10103,calm,4,0.5015,0,rest,later_today,You seem to be in a calm state (intensity 4/5). We suggest rest — later today would be a good time.
+10104,mixed,5,0.6198,0,rest,tonight,You seem to be in a mixed state (intensity 5/5). We suggest rest — tonight would be a good time.
+10105,calm,4,0.1911,1,rest,later_today,"You seem to be in a calm state (intensity 4/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10106,neutral,5,0.473,0,light_planning,now,A good moment for light planning — you have enough mental space without too much noise.
+10107,focused,2,0.3252,1,rest,later_today,"You seem to be in a focused state (intensity 2/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10108,mixed,5,0.6301,0,rest,later_today,You seem to be in a mixed state (intensity 5/5). We suggest rest — later today would be a good time.
+10109,neutral,3,0.3575,1,light_planning,within_15_min,"A good moment for light planning — you have enough mental space without too much noise. That said, we're not fully certain about this read — trust your own sense too."
+10110,calm,1,0.3152,1,rest,tonight,"You seem to be in a calm state (intensity 1/5). We suggest rest — tonight would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10111,mixed,5,0.6978,0,rest,later_today,You seem to be in a mixed state (intensity 5/5). We suggest rest — later today would be a good time.
+10112,mixed,3,0.7035,0,rest,later_today,You seem to be in a mixed state (intensity 3/5). We suggest rest — later today would be a good time.
+10113,calm,3,0.7115,0,rest,later_today,You seem to be in a calm state (intensity 3/5). We suggest rest — later today would be a good time.
+10114,calm,2,0.2002,1,light_planning,within_15_min,"You feel grounded and present. A short planning session will help you channel that calm into a focused direction. That said, we're not fully certain about this read — trust your own sense too."
+10115,calm,3,0.5141,0,deep_work,tonight,"You're in a clear, settled state right now. This is a good window to work on something that needs your full attention."
+10116,overwhelmed,3,0.6028,0,grounding,now,"You're carrying a lot. A grounding practice (5 things you can see, 4 you can touch...) can pull you back to the present moment."
+10117,neutral,5,0.3356,1,rest,later_today,"You seem to be in a neutral state (intensity 5/5). We suggest rest — later today would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10118,focused,4,0.2802,1,light_planning,within_15_min,"You seem to be in a focused state (intensity 4/5). We suggest light planning — within 15 min would be a good time. That said, we're not fully certain about this read — trust your own sense too."
+10119,mixed,1,0.522,0,journaling,now,"You're feeling a few different things at once — that's okay. Writing it out, even briefly, can help untangle what's actually going on."
+10120,restless,4,0.4445,1,box_breathing,within_15_min,"You're quite activated right now. Box breathing (4 counts in, hold, out, hold) can bring that buzz back to a workable level. That said, we're not fully certain about this read — trust your own sense too."

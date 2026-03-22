@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArvyaX — Emotion Intelligence Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #f5f2ec;
+    --bg2:       #edeae2;
+    --surface:   #faf8f4;
+    --border:    rgba(90,80,60,0.14);
+    --border2:   rgba(90,80,60,0.26);
+    --text:      #2a2520;
+    --text2:     #6b6257;
+    --text3:     #9c9088;
+    --teal:      #1a7a68;
+    --teal-l:    #e0f0ec;
+    --teal-m:    #b2ddd5;
+    --amber:     #a06020;
+    --amber-l:   #fdf0e0;
+    --amber-m:   #f4cc88;
+    --coral:     #b54030;
+    --coral-l:   #faebe8;
+    --green:     #3a6e28;
+    --green-l:   #eaf2e4;
+    --purple:    #5040a0;
+    --purple-l:  #eeeafe;
+    --radius:    12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Header ─────────────────────── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--teal);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 18px; height: 18px; }
+  .logo-text {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .logo-text span { color: var(--teal); }
+  .badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    background: var(--teal-l);
+    color: var(--teal);
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  /* ── Layout ─────────────────────── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 14px;
+  }
+
+  /* ── Input panel ─────────────────── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .journal-area {
+    width: 100%;
+    min-height: 130px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .journal-area::placeholder { color: var(--text3); font-style: italic; }
+  .journal-area:focus { border-color: var(--teal); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 5px;
+  }
+
+  select, input[type="number"], input[type="range"] {
+    width: 100%;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  select { padding: 8px 10px; cursor: pointer; }
+  select:focus { border-color: var(--teal); }
+  input[type="number"] { padding: 8px 10px; }
+  input[type="number"]:focus { border-color: var(--teal); }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .slider-row input[type="range"] {
+    flex: 1;
+    height: 4px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .slider-val {
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 18px;
+    text-align: right;
+    color: var(--teal);
+  }
+
+  .analyse-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .analyse-btn:hover { background: #155e50; }
+  .analyse-btn:active { transform: scale(0.99); }
+
+  /* ── Output panel ─────────────────── */
+  .output-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .state-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .state-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal);
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition: background 0.4s;
+  }
+  .state-card.anxious::before  { background: var(--coral); }
+  .state-card.overwhelmed::before { background: var(--coral); }
+  .state-card.restless::before { background: var(--amber); }
+  .state-card.mixed::before    { background: var(--amber); }
+  .state-card.focused::before  { background: var(--teal); }
+  .state-card.calm::before     { background: var(--teal); }
+  .state-card.neutral::before  { background: var(--text3); }
+
+  .state-emoji {
+    font-size: 32px;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .state-name {
+    font-family: 'Lora', serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: var(--text);
+    text-transform: capitalize;
+  }
+  .state-placeholder {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text3);
+  }
+
+  .intensity-bar-wrap {
+    margin-top: 12px;
+    text-align: left;
+  }
+  .intensity-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .intensity-track {
+    height: 6px;
+    background: var(--bg2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .intensity-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1), background 0.4s;
+  }
+
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .conf-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: var(--green-l);
+    color: var(--green);
+  }
+  .conf-badge.uncertain {
+    background: var(--amber-l);
+    color: var(--amber);
+  }
+
+  /* ── Decision cards ──────────────── */
+  .decision-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .decision-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .decision-card .dc-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .dc-icon {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .dc-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    text-transform: capitalize;
+  }
+  .dc-value span { color: var(--teal); }
+
+  /* ── Message card ────────────────── */
+  .message-card {
+    background: var(--teal-l);
+    border: 1px solid var(--teal-m);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: none;
+  }
+  .message-card.visible { display: block; }
+  .message-card .msg-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .message-card .msg-text {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #1a4a40;
+    font-style: italic;
+  }
+
+  /* ── Placeholder state ───────────── */
+  .output-placeholder {
+    background: var(--surface);
+    border: 1px dashed var(--border2);
+    border-radius: var(--radius);
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--text3);
+    font-size: 14px;
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .output-placeholder svg { opacity: 0.35; }
+
+  /* ── Footer tag ──────────────────── */
+  .footer-tag {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    padding: 0 0 32px;
+  }
+  .footer-tag strong { color: var(--text2); }
+
+  /* ── Responsive ──────────────────── */
+  @media (max-width: 680px) {
+    .container { grid-template-columns: 1fr; padding: 24px 16px 60px; }
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── Transition helpers ──────────── */
+  .fade-in { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 18 18" fill="none">
+      <path d="M9 2C5.13 2 2 5.13 2 9s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm0 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 9.2c-1.67 0-3.14-.85-4-2.15.02-1.32 2.67-2.05 4-2.05s3.98.73 4 2.05c-.86 1.3-2.33 2.15-4 2.15z" fill="white"/>
+    </svg>
+  </div>
+  <div class="logo-text">Arvy<span>a</span>X</div>
+  <span class="badge">Demo — RevoltronX</span>
+</header>
+
+<div class="container">
+
+  <!-- ─── Input Panel ─────────────────────────────── -->
+  <div class="panel">
+    <div class="section-label">Journal entry</div>
+    <textarea class="journal-area" id="journal" placeholder="Write how you're feeling after the session... (e.g. 'The rain helped. Wasnt thinking about anything big. Kinda settled now but still a bit restless.')"></textarea>
+
+    <div class="meta-grid">
+      <div class="field-group">
+        <label>Ambience</label>
+        <select id="ambience">
+          <option value="forest">Forest</option>
+          <option value="ocean">Ocean</option>
+          <option value="rain">Rain</option>
+          <option value="mountain">Mountain</option>
+          <option value="cafe">Café</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Time of day</label>
+        <select id="time_of_day">
+          <option value="morning">Morning</option>
+          <option value="early_morning">Early morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="evening">Evening</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Reflection quality</label>
+        <select id="reflection">
+          <option value="clear">Clear</option>
+          <option value="vague">Vague</option>
+          <option value="conflicted">Conflicted</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Previous day mood</label>
+        <select id="prev_mood">
+          <option value="calm">Calm</option>
+          <option value="focused">Focused</option>
+          <option value="neutral">Neutral</option>
+          <option value="restless">Restless</option>
+          <option value="mixed">Mixed</option>
+          <option value="overwhelmed">Overwhelmed</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Stress level — <span id="stress_val">5</span>/10</label>
+        <div class="slider-row">
+          <input type="range" id="stress" min="1" max="10" value="5" oninput="document.getElementById('stress_val').textContent=this.value">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Energy level — <span id="energy_val">5</span>/10</label>
+        <div class="slider-row">
+          <input type="range" id="energy" min="1" max="10" value="5" oninput="document.getElementById('energy_val').textContent=this.value">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Sleep (hrs)</label>
+        <input type="number" id="sleep" min="0" max="12" step="0.5" value="7" style="padding:8px 10px;">
+      </div>
+
+      <div class="field-group">
+        <label>Session duration (min)</label>
+        <input type="number" id="duration" min="1" max="60" value="15" style="padding:8px 10px;">
+      </div>
+    </div>
+
+    <button class="analyse-btn" onclick="analyse()">Analyse my state</button>
+  </div>
+
+  <!-- ─── Output Panel ────────────────────────────── -->
+  <div class="output-panel" id="output-panel">
+
+    <!-- Placeholder shown before first run -->
+    <div class="output-placeholder" id="placeholder">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 12v8l5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>Fill in your journal entry<br>and press <strong>Analyse</strong> to see results</span>
+    </div>
+
+    <!-- Results (hidden until first run) -->
+    <div id="results" style="display:none; display:flex; flex-direction:column; gap:14px;">
+
+      <div class="state-card" id="state-card">
+        <span class="state-emoji" id="state-emoji">🌿</span>
+        <div class="state-name" id="state-name">–</div>
+
+        <div class="intensity-bar-wrap">
+          <div class="intensity-label">
+            <span>Intensity</span>
+            <span id="intensity-text">–/5</span>
+          </div>
+          <div class="intensity-track">
+            <div class="intensity-fill" id="intensity-fill"></div>
+          </div>
+        </div>
+
+        <div class="confidence-row">
+          <span>Confidence</span>
+          <span class="conf-badge" id="conf-badge">–</span>
+        </div>
+      </div>
+
+      <div class="decision-row">
+        <div class="decision-card">
+          <div class="dc-label">What to do</div>
+          <span class="dc-icon" id="action-icon">–</span>
+          <div class="dc-value" id="what-val">–</div>
+        </div>
+        <div class="decision-card">
+          <div class="dc-label">When</div>
+          <span class="dc-icon" id="when-icon">–</span>
+          <div class="dc-value" id="when-val">–</div>
+        </div>
+      </div>
+
+      <div class="message-card" id="message-card">
+        <div class="msg-label">Guidance</div>
+        <div class="msg-text" id="msg-text">–</div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="footer-tag">
+  ArvyaX Emotion Intelligence · <strong>Keshav Mittal</strong> · RevoltronX ML Internship
+</div>
+
+<script>
+// ── Keyword lexicons (mirrors pipeline.py) ─────────────────────────
+const LEXICONS = {
+  calm:        ['calm','peaceful','settled','quiet','still','ease','relaxed','slowed','grounded','steady','centered','serene','slow down','breath','breathe','more settled','at ease'],
+  restless:    ['restless','fidget','racing','buzz','antsy','twitchy','distracted','unsettled','jumpy','wired','scattered','wander','kept racing','low buzz','thoughts kept','couldnt sit'],
+  focused:     ['focus','clear','sharp','zone','lock','productive','flow','organized','clarity','intentional','next steps','less chaotic','locked in','concentrate','ready to work'],
+  neutral:     ['neutral','okay','fine','alright','nothing special','normal','usual','moderate','so-so','meh','not much','nothing major'],
+  overwhelmed: ['overwhelm','crush','spinning','too much','deadlines','chaotic','flooded','pressure','too many','cant handle','piling up','drowning','swamped'],
+  mixed:       ['mixed','conflict','both','but','however','yet','unsure','strange','complicated','bittersweet','partly','on one hand','at the same time'],
+};
+
+// ── Decision table ─────────────────────────────────────────────────
+const DECISION_TABLE = {
+  calm:        [['light_planning','within_15_min'],['deep_work','now'],['deep_work','now']],
+  restless:    [['movement','now'],['movement','now'],['box_breathing','now']],
+  focused:     [['deep_work','now'],['deep_work','now'],['deep_work','now']],
+  neutral:     [['journaling','within_15_min'],['light_planning','now'],['light_planning','now']],
+  overwhelmed: [['box_breathing','now'],['grounding','now'],['rest','now']],
+  mixed:       [['journaling','now'],['box_breathing','within_15_min'],['grounding','now']],
+};
+
+const TIME_OVERRIDES = {
+  night:         { deep_work:'tomorrow_morning', movement:'tomorrow_morning', light_planning:'tomorrow_morning' },
+  early_morning: { rest:'now' },
+  evening:       { deep_work:'tonight', movement:'later_today' },
+};
+
+const MESSAGES = {
+  'calm|deep_work':        "You're in a clear, settled state. This is a good window to work on something that needs your full attention.",
+  'calm|light_planning':   "You feel grounded and present. A short planning session will help you channel that calm into a focused direction.",
+  'restless|movement':     "That restless energy wants to go somewhere — let it. A short walk or stretch will discharge it before you sit back down.",
+  'restless|box_breathing':"You're quite activated right now. Box breathing (4 counts in, hold, out, hold) can bring that buzz down to a workable level.",
+  'focused|deep_work':     "You're sharp and ready. Go straight into deep work — this kind of clarity doesn't always stick around.",
+  'neutral|journaling':    "You're in a flat but stable place. Writing a few lines can help surface what actually needs your attention today.",
+  'neutral|light_planning':"A good moment for light planning — enough mental space without too much noise.",
+  'overwhelmed|box_breathing':"There's a lot happening for you right now. Start with breathing before anything else — it'll make every next step easier.",
+  'overwhelmed|grounding': "You're carrying a lot. A grounding practice (5 things you can see, 4 you can touch...) can pull you back to the present.",
+  'overwhelmed|rest':      "Your system is overloaded. The most productive thing you can do right now is actually rest — not push through.",
+  'mixed|journaling':      "You're feeling a few different things at once — that's okay. Writing it out, even briefly, can help untangle what's going on.",
+  'mixed|box_breathing':   "Mixed signals internally. A short breathing reset will help you hear your own clarity before you act.",
+  'mixed|grounding':       "You're between states. Ground yourself first before trying to redirect your energy.",
+};
+
+const EMOJIS = {
+  calm:'🌿', restless:'⚡', focused:'🎯', neutral:'🌫️', overwhelmed:'🌊', mixed:'🔀'
+};
+
+const ACTION_ICONS = {
+  box_breathing:'🫁', movement:'🚶', deep_work:'💡', journaling:'📓',
+  grounding:'🌱', light_planning:'📋', rest:'🌙', sound_therapy:'🎵', pause:'⏸️'
+};
+
+const WHEN_ICONS = {
+  now:'⚡', within_15_min:'⏱️', later_today:'🌤️', tonight:'🌙', tomorrow_morning:'🌅'
+};
+
+// ── Predict state from text (keyword scoring) ──────────────────────
+function predictState(text) {
+  const t = text.toLowerCase();
+  const scores = {};
+  for (const [state, words] of Object.entries(LEXICONS)) {
+    scores[state] = words.reduce((acc, kw) => acc + (t.includes(kw) ? 1 : 0), 0);
+  }
+  // Contradiction boost for mixed
+  if (/\bbut\b|\bhowever\b|\byet\b/.test(t)) scores.mixed += 1.5;
+  if (/\bconflict|\bunsure|\bstrange/.test(t)) scores.mixed += 1;
+
+  // Metadata nudges
+  const stress = parseInt(document.getElementById('stress').value);
+  const energy = parseInt(document.getElementById('energy').value);
+  const reflection = document.getElementById('reflection').value;
+  const prevMood = document.getElementById('prev_mood').value;
+
+  if (stress >= 8) scores.overwhelmed += 2;
+  if (stress >= 6) scores.restless   += 0.8;
+  if (energy <= 2) scores.overwhelmed += 1;
+  if (reflection === 'conflicted') scores.mixed += 2;
+  if (reflection === 'vague') scores.neutral += 1;
+  if (prevMood === 'overwhelmed') scores.overwhelmed += 0.5;
+  if (prevMood === 'calm') scores.calm += 0.5;
+
+  // Word count penalty for neutral (default to neutral on very short text)
+  const wc = t.trim().split(/\s+/).length;
+  if (wc < 5) scores.neutral += 1.5;
+
+  // Pick winner
+  const entries = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const top = entries[0], second = entries[1];
+  const maxScore = top[1];
+  const margin = top[1] - second[1];
+
+  const state = maxScore === 0 ? 'neutral' : top[0];
+  const confidence = maxScore === 0 ? 0.35
+    : Math.min(0.95, 0.45 + margin * 0.09 + Math.min(wc/25, 0.2));
+
+  return { state, confidence, uncertain: confidence < 0.48 };
+}
+
+// ── Predict intensity ──────────────────────────────────────────────
+function predictIntensity(state, text) {
+  const t = text.toLowerCase();
+  const stress = parseInt(document.getElementById('stress').value);
+  const energy = parseInt(document.getElementById('energy').value);
+  const sleep  = parseFloat(document.getElementById('sleep').value) || 7;
+  const wc = t.trim().split(/\s+/).length;
+
+  let base = { calm:2, focused:3, neutral:2, restless:3, overwhelmed:4, mixed:3 }[state] || 3;
+
+  // Adjust with metadata
+  if (stress >= 8) base = Math.min(5, base + 1);
+  if (stress >= 9) base = Math.min(5, base + 1);
+  if (energy <= 2) base = Math.min(5, base + 1);
+  if (energy >= 8 && (state === 'focused' || state === 'restless')) base = Math.min(5, base + 1);
+  if (sleep < 5)   base = Math.min(5, base + 1);
+  if (sleep > 8)   base = Math.max(1, base - 1);
+
+  // Text intensity signals
+  if (/\bvery\b|\bextremely\b|\breally\b|\bso much\b/.test(t)) base = Math.min(5, base + 1);
+  if (/\ba bit\b|\bslightly\b|\bkinda\b|\bsort of\b/.test(t)) base = Math.max(1, base - 1);
+
+  return Math.min(5, Math.max(1, Math.round(base)));
+}
+
+// ── Decision engine ────────────────────────────────────────────────
+function decide(state, intensity, uncertain) {
+  const bucket = intensity <= 2 ? 0 : intensity === 3 ? 1 : 2;
+  const row = DECISION_TABLE[state] || DECISION_TABLE.neutral;
+  let [what, when] = row[bucket];
+
+  const tod = document.getElementById('time_of_day').value;
+  if (TIME_OVERRIDES[tod] && TIME_OVERRIDES[tod][what]) {
+    when = TIME_OVERRIDES[tod][what];
+  }
+
+  const stress = parseInt(document.getElementById('stress').value);
+  const energy = parseInt(document.getElementById('energy').value);
+
+  if (stress >= 8) { what = 'box_breathing'; when = 'now'; }
+  if (energy <= 2) {
+    if (['evening','night'].includes(tod)) { what = 'rest'; when = 'tonight'; }
+    else if (!['morning','early_morning'].includes(tod)) { what = 'rest'; when = 'later_today'; }
+  }
+
+  if (uncertain) {
+    if (when === 'now') when = 'within_15_min';
+    if (what === 'deep_work') what = 'light_planning';
+  }
+
+  return [what, when];
+}
+
+// ── Main analyse function ──────────────────────────────────────────
+function analyse() {
+  const text = document.getElementById('journal').value.trim();
+  if (!text) {
+    document.getElementById('journal').focus();
+    document.getElementById('journal').style.borderColor = 'var(--coral)';
+    setTimeout(() => document.getElementById('journal').style.borderColor = '', 1200);
+    return;
+  }
+
+  const { state, confidence, uncertain } = predictState(text);
+  const intensity = predictIntensity(state, text);
+  const [what, when] = decide(state, intensity, uncertain);
+  const msgKey = state + '|' + what;
+  const msg = MESSAGES[msgKey] || `You seem to be in a ${state} state (intensity ${intensity}/5). ${uncertain ? 'We suggest ' + what.replace(/_/g,' ') + ' when you feel ready.' : 'We suggest ' + what.replace(/_/g,' ') + ' — ' + when.replace(/_/g,' ') + ' would be a good time.'}`;
+
+  // ── Update DOM ────────────────────────────────────────────────
+  document.getElementById('placeholder').style.display = 'none';
+  const results = document.getElementById('results');
+  results.style.display = 'flex';
+  results.classList.add('fade-in');
+
+  // State card
+  const stateCard = document.getElementById('state-card');
+  stateCard.className = 'state-card ' + state + ' fade-in';
+  document.getElementById('state-emoji').textContent = EMOJIS[state] || '🌿';
+  document.getElementById('state-name').textContent = state;
+
+  // Intensity bar
+  const pct = (intensity / 5) * 100;
+  const fill = document.getElementById('intensity-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = intensity >= 4 ? 'var(--coral)' : intensity === 3 ? 'var(--amber)' : 'var(--teal)';
+  document.getElementById('intensity-text').textContent = intensity + '/5';
+
+  // Confidence badge
+  const confPct = Math.round(confidence * 100);
+  const badge = document.getElementById('conf-badge');
+  badge.textContent = uncertain ? 'Uncertain (' + confPct + '%)' : confPct + '% confident';
+  badge.className = 'conf-badge' + (uncertain ? ' uncertain' : '');
+
+  // What / when
+  document.getElementById('action-icon').textContent = ACTION_ICONS[what] || '•';
+  document.getElementById('what-val').innerHTML = what.replace(/_/g, ' ');
+  document.getElementById('when-icon').textContent = WHEN_ICONS[when] || '•';
+  document.getElementById('when-val').innerHTML = when.replace(/_/g, ' ');
+
+  // Message
+  const msgCard = document.getElementById('message-card');
+  msgCard.className = 'message-card visible fade-in';
+  document.getElementById('msg-text').textContent = uncertain
+    ? msg + " (We're not fully certain about this read — trust your own sense too.)"
+    : msg;
+}
+
+// Allow Enter + Ctrl/Cmd to submit
+document.getElementById('journal').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') analyse();
+});
+</script>
+</body>
+</html>
